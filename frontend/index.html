@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>My NotebookLM</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark">
+
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+      style="display:none">
+      <circle cx="12" cy="12" r="5" />
+      <line x1="12" y1="1" x2="12" y2="3" />
+      <line x1="12" y1="21" x2="12" y2="23" />
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+      <line x1="1" y1="12" x2="3" y2="12" />
+      <line x1="21" y1="12" x2="23" y2="12" />
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+    </svg>
+  </button>
+
+  <div class="app-container">
+
+    <header class="app-header">
+      <h1>My NotebookLM</h1>
+      <p class="subtitle">Upload a document to get a summary and ask questions</p>
+    </header>
+
+    <!-- Upload Section -->
+    <section id="uploadSection" class="upload-section">
+      <div id="uploadZone" class="upload-zone" role="button" tabindex="0" aria-label="Upload document">
+        <div class="upload-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </div>
+        <p class="upload-primary">
+          Drop your file here or
+          <button id="browseBtn" class="browse-btn">browse</button>
+        </p>
+        <p class="upload-secondary">PDF, PPTX, DOCX &nbsp;·&nbsp; max 50 MB</p>
+        <input type="file" id="fileInput" accept=".pdf,.pptx,.docx,.doc" hidden />
+      </div>
+      <div id="uploadStatus" class="upload-status" hidden></div>
+    </section>
+
+    <!-- Summary Section -->
+    <section id="summarySection" class="summary-section" hidden>
+      <div class="summary-header">
+        <span id="summaryDocName" class="doc-badge"></span>
+        <div class="summary-actions">
+          <button id="infographicBtn" class="btn-infographic">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+            </svg>
+            Generate Infographic
+          </button>
+          <button id="replaceDocBtn" class="btn-secondary">Replace document</button>
+        </div>
+      </div>
+      <details open>
+        <summary class="summary-toggle">Document Summary</summary>
+        <div id="summaryText" class="summary-text"></div>
+      </details>
+    </section>
+
+    <!-- Infographic Modal -->
+    <div id="infographicModal" class="modal-overlay" hidden>
+      <div class="modal-card">
+        <button id="closeModal" class="modal-close" aria-label="Close">&times;</button>
+        <div id="infographicContent" class="infographic-content"></div>
+      </div>
+    </div>
+
+    <!-- Chat Section -->
+    <section id="chatSection" class="chat-section" hidden>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chat-input-container">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Ask a question about the document..."
+          autocomplete="off"
+          disabled
+        />
+        <button id="sendButton" disabled aria-label="Send message">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
